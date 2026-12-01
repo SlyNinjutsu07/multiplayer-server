@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+
+    </head>
+
+    <body>
+        <pre id="log"></pre>
+        <script>
+            const ws = new WebSocket('ws://localhost:9001')
+            const keys = {up:false, down:false, left:false, right:false}
+            const log = document.getElementById('log')
+            const TICK_RATE = 60
+
+            window.addEventListener('keydown', (e) => {
+                if(e.key === 'w') keys.up = true
+                else if(e.key === 's') keys.down = true
+                else if(e.key === 'a') keys.left = true
+                else if(e.key === 'd') keys.right = true
+            })
+            window.addEventListener('keyup', (e) => {
+                if(e.key === 'w') keys.up = false
+                else if(e.key === 's') keys.down = false
+                else if(e.key === 'a') keys.left = false
+                else if(e.key === 'd') keys.right = false
+            })
+
+            let seq = 0
+            ws.onopen = () => {
+                console.log('connected')
+                setInterval(()=>{
+                    ws.send(JSON.stringify({type:'input', seq:seq++, ...keys}))
+                }, 1000/TICK_RATE) //1000ms / 60 = 16.67ms or 60 times per second
+            }
+
+            ws.onmessage = (e) => {
+                log.textContent += e.data + "\n"
+            }
+        </script>
+    </body>
+</html>

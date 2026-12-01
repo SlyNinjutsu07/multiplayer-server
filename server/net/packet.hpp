@@ -4,6 +4,7 @@
 enum PacketType : uint8_t {
     WORLD_STATE = 1,
     PLAYER_DATA = 2,
+    INPUT_REQ = 3,
 };
 
 class InputRequest{
