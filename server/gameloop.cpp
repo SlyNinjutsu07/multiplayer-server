@@ -30,7 +30,8 @@ void gameLoop(World& world, NetworkManager& network) {
     while (accumulator >= selectedTickRate) {
       // rest of the logic
 
-      // world.update(world, network, selectedTickRate);
+      // auto inputs = networkManager.getInputs();
+      // world.update(inputs, selectedTickRate);
 
       if (currentServerTick % 2 == 0) {
         // broadcast gamestate to clients

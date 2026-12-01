@@ -7,7 +7,7 @@ class NetworkManager;
 
 class World{
     public:
-    void update(World& world, NetworkManager& network, double deltaTime);
+    void update(double deltaTime);
     private:
     std::vector<Player> players;
 };
