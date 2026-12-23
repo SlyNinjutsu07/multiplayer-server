@@ -1,12 +1,14 @@
 #include <iostream>
 
-#include "world.hpp"
-#include "networkmanager.hpp"
+#include "game/world.hpp"
+#include "net/networkmanager.hpp"
 #include "gameloop.hpp"
 
 int main(){
     World world;
     NetworkManager network;
-    gameLoop(world, network);
+    
+    //gameLoop(world, network);
+    network.run(9001);
     return 0;
 }

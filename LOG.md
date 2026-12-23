@@ -19,3 +19,7 @@ least got a timer going 😁.
 - Add functionality for the network manager using websockets
 - Add packet attributes, world attributes, player attributes
 - flesh out the client-side code
+
+## 12.20.26
+
+Damn.
