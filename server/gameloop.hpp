@@ -1,6 +1,6 @@
 #pragma once
 
-#include "world.hpp"
-#include "networkmanager.hpp"
+#include "game/world.hpp"
+#include "net/networkmanager.hpp"
 
 void gameLoop(World& world, NetworkManager& network);
