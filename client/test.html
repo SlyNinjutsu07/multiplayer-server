@@ -30,7 +30,11 @@
             ws.onopen = () => {
                 console.log('connected')
                 setInterval(()=>{
-                    ws.send(JSON.stringify({type:'input', seq:seq++, ...keys}))
+                    ws.send(JSON.stringify({
+                        type:"input",
+                        seq:seq++,
+                        ...keys
+                    }))
                 }, 1000/TICK_RATE) //1000ms / 60 = 16.67ms or 60 times per second
             }
             ws.onclose = () => {

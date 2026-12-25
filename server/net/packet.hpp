@@ -1,23 +1,20 @@
 #pragma once
 #include <cstdint>
+#include <vector>
 
-enum PacketType : uint8_t {
-    WORLD_STATE = 1,
-    PLAYER_DATA = 2,
-    INPUT_REQ = 3,
-};
-
-class InputRequest{
+struct ClientInput{
+    int clientID;
     int seq;
     bool up, down, left, right;
 };
 
-class PlayerData{
-    uint8_t type = PLAYER_DATA;
+struct PlayerData{
+    int clientID;
     float x, y;
     float dx, dy;
+    int lastSeq;
 };
 
-class WorldStateData{
-    uint8_t type = WORLD_STATE;
+struct ServerWorldState{
+    std::vector<PlayerData> playerData;
 };

@@ -1,8 +1,7 @@
 #pragma once
 #include <string>
 
-class Player{
-  float x, y;
-  float dx, dy;
-  std::string id;
+struct Player{
+  float x = 0, y = 0;
+  float dx = 0, dy = 0;
 };
