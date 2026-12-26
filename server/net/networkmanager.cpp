@@ -14,8 +14,10 @@ void NetworkManager::broadcastGameState(World& world){
     
 }
 
-void NetworkManager::takeInputs(){
-
+std::vector<ClientInput> NetworkManager::takeInputs(){
+    std::vector<ClientInput> result;
+    result.swap(queuedInputs);
+    return result;
 }
 
 void NetworkManager::run(int port){
@@ -40,17 +42,17 @@ void NetworkManager::run(int port){
                     input.down = data["down"];
                     input.left = data["left"];
                     input.right = data["right"];
-                    inputQueue.push(input);
+                    queuedInputs.push_back(input);
                 }
                 if(data["up"] == true) ws->send("The client pressed W!", uWS::OpCode::TEXT);
-                std::cout << message << std::endl;
+                std::cout << message << " client:"<< ws->getUserData()->clientID << std::endl;
             } catch (...){
                 std::cerr << "Error in retrieving message...\n";
             }
         },
 
         .close = [this](auto *ws, int code, std::string_view message){
-            std::cout << message;
+            std::cout << "Client " << ws->getUserData()->clientID << " disconnected\n";
             leftClients.push_back(ws->getUserData()->clientID);
         }
     }).listen(port, [port](auto *ws){

@@ -10,11 +10,11 @@ class World;
 class NetworkManager{
     public:
     void broadcastGameState(World& world);
-    void takeInputs();
+    std::vector<ClientInput> takeInputs();
     void run(int port);
     private:
     struct PerSocketData;
-    std::queue<ClientInput> inputQueue;
+    std::vector<ClientInput> queuedInputs;
     std::vector<int> joinedClients;
     std::vector<int> leftClients;
     int nextClientID = 1;
