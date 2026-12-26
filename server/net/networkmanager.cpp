@@ -14,13 +14,24 @@ void NetworkManager::broadcastGameState(World& world){
     
 }
 
+//Flush inputs and return them for processing
 std::vector<ClientInput> NetworkManager::takeInputs(){
     std::vector<ClientInput> result;
     result.swap(queuedInputs);
     return result;
 }
 
-void NetworkManager::run(int port){
+//Run the server network
+void NetworkManager::run(int port, std::function<void()> tickFn){
+    //make tickFn static so it doesnt have to be constantly created/destroyed; for the timer
+    static std::function<void()> onTick;
+    onTick = tickFn;
+
+    //Create a timer and attach it to the websocket loop
+    us_timer_t* timer = us_create_timer((us_loop_t*) uWS::Loop::get(), 0, 0);
+    us_timer_set(timer, [](us_timer_t*){onTick();}, 5, 5);
+
+    //Run websocket, with PerSocketData for each client
     uWS::App().ws<PerSocketData>("/*", {
         // when a client connects to test.html
         .open = [this](auto *ws){
@@ -51,6 +62,7 @@ void NetworkManager::run(int port){
             }
         },
 
+        //When client leaves the site
         .close = [this](auto *ws, int code, std::string_view message){
             std::cout << "Client " << ws->getUserData()->clientID << " disconnected\n";
             leftClients.push_back(ws->getUserData()->clientID);

@@ -6,10 +6,10 @@
 class NetworkManager;
 
 class World{
+    private:
+    std::unordered_map<int, Player> players;
     public:
     void update(double deltaTime);
     void removePlayer(int id);
     void addPlayer(int id);
-    private:
-    std::unordered_map<int, Player> players;
 };

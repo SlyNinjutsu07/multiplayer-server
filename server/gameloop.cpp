@@ -6,6 +6,10 @@
 
 #include "gameloop.hpp"
 
+void GameLoop::step(){
+  //
+}
+
 void gameLoop(World& world, NetworkManager& network) {
   using Clock = std::chrono::steady_clock;
   const double selectedTickRate = 1.0 / 60.0;

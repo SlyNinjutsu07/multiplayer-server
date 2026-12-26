@@ -7,6 +7,7 @@
 int main(){
     World world;
     NetworkManager network;
+    //GameLoop loop(world, network);
     
     //gameLoop(world, network);
     network.run(9001);
